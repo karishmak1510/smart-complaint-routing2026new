@@ -63,7 +63,15 @@ def home():
 @app.route("/login", methods=["POST"])
 def login():
 
+    name = request.form["name"]
+
     email = request.form["email"]
+
+    location = request.form["location"]
+
+    session["name"] = name
+
+    session["location"] = location
 
     # Save user in database
     cursor.execute(
@@ -142,12 +150,31 @@ def main():
 
         complaint = request.form["complaint"]
 
+        name = session["name"]
+
+        email = session["user"]
+
+        location = session["location"]
+
         # 🚨 Emergency
         if is_emergency(complaint):
 
+            full_message = f"""
+🚨 Emergency Complaint
+
+Name: {name}
+
+Email: {email}
+
+Location: {location}
+
+Complaint:
+{complaint}
+"""
+
             send_email(
                 department_emails["Police"],
-                complaint,
+                full_message,
                 "Police Emergency"
             )
 
@@ -159,15 +186,28 @@ def main():
             dept = predict(complaint)
 
             # Get department email
-            email = department_emails.get(
+            department_email = department_emails.get(
                 dept,
                 "yourdefault@gmail.com"
             )
 
             # Send complaint email
+            full_message = f"""
+New Complaint Received
+
+Name: {name}
+
+Email: {email}
+
+Location: {location}
+
+Complaint:
+{complaint}
+"""
+
             send_email(
-                email,
-                complaint,
+                department_email,
+                full_message,
                 dept
             )
 
@@ -176,18 +216,22 @@ def main():
                 '''
                 INSERT INTO complaints(
 
+                    name,
                     user_email,
+                    location,
                     complaint,
                     department,
                     status
 
                 )
 
-                VALUES (?, ?, ?, ?)
+                VALUES (?, ?, ?, ?, ?, ?)
                 ''',
 
                 (
-                    session["user"],
+                    name,
+                    email,
+                    location,
                     complaint,
                     dept,
                     "Pending"
@@ -289,6 +333,10 @@ def stats():
 def logout():
 
     session.pop("user", None)
+
+    session.pop("name", None)
+
+    session.pop("location", None)
 
     return redirect("/")
 

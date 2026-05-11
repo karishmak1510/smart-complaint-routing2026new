@@ -11,7 +11,7 @@ cursor = conn.cursor()
 # Users table
 cursor.execute(
     '''
-    CREATE TABLE IF NOT EXISTS users (
+    CREATE TABLE IF NOT EXISTS users(
 
         id INTEGER PRIMARY KEY AUTOINCREMENT,
 
@@ -24,11 +24,15 @@ cursor.execute(
 # Complaints table
 cursor.execute(
     '''
-    CREATE TABLE IF NOT EXISTS complaints (
+    CREATE TABLE IF NOT EXISTS complaints(
 
         id INTEGER PRIMARY KEY AUTOINCREMENT,
 
+        name TEXT,
+
         user_email TEXT,
+
+        location TEXT,
 
         complaint TEXT,
 

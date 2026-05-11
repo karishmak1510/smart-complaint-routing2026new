@@ -1,120 +1,160 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
 
-<title>Complaint Statistics</title>
+    <meta charset="UTF-8">
 
-<style>
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
 
-body{
-    font-family:Arial;
-    background:#f4f7fb;
-    padding:40px;
-}
+    <title>
+        Complaint Statistics
+    </title>
 
-.container{
-    max-width:900px;
-    margin:auto;
-    background:white;
-    padding:30px;
-    border-radius:15px;
-    box-shadow:0 10px 25px rgba(0,0,0,0.1);
-}
+    <style>
 
-h1{
-    text-align:center;
-    margin-bottom:30px;
-}
+        body{
 
-.card{
-    background:#2563eb;
-    color:white;
-    padding:25px;
-    border-radius:15px;
-    text-align:center;
-    margin-bottom:30px;
-}
+            font-family:Arial;
 
-.card h2{
-    margin-bottom:10px;
-}
+            background:#0f172a;
 
-.card h1{
-    font-size:50px;
-}
+            color:white;
 
-table{
-    width:100%;
-    border-collapse:collapse;
-}
+            padding:40px;
+        }
 
-th,td{
-    padding:15px;
-    border-bottom:1px solid #ddd;
-    text-align:left;
-}
+        h1{
 
-th{
-    background:#7c3aed;
-    color:white;
-}
+            text-align:center;
 
-tr:hover{
-    background:#f1f5f9;
-}
+            margin-bottom:30px;
+        }
 
-a{
-    text-decoration:none;
-    color:#2563eb;
-    font-weight:bold;
-}
+        .box{
 
-</style>
+            background:#1e293b;
+
+            padding:25px;
+
+            border-radius:15px;
+
+            margin-bottom:20px;
+
+            box-shadow:
+            0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .total{
+
+            font-size:28px;
+
+            color:#38bdf8;
+
+            text-align:center;
+
+            margin-bottom:20px;
+        }
+
+        table{
+
+            width:100%;
+
+            border-collapse:collapse;
+        }
+
+        th, td{
+
+            padding:15px;
+
+            border-bottom:
+            1px solid #334155;
+
+            text-align:left;
+        }
+
+        th{
+
+            color:#38bdf8;
+        }
+
+        a{
+
+            color:white;
+
+            text-decoration:none;
+
+            padding:12px 20px;
+
+            background:#2563eb;
+
+            border-radius:10px;
+        }
+
+    </style>
 
 </head>
 
 <body>
 
-<div class="container">
+    <h1>
+        📊 Complaint Statistics
+    </h1>
 
-<a href="/main">
-⬅ Back
-</a>
+    <br>
 
-<h1>Complaint Statistics 📊</h1>
+    <a href="/main">
+        ⬅ Back
+    </a>
 
-<div class="card">
+    <br><br>
 
-<h2>Total Complaints</h2>
+    <div class="box">
 
-<h1>{{ total }}</h1>
+        <div class="total">
 
-</div>
+            Total Complaints:
+            {{ total }}
 
-<table>
+        </div>
 
-<tr>
+        <table>
 
-<th>Department</th>
-<th>Total Complaints</th>
+            <tr>
 
-</tr>
+                <th>
+                    Department
+                </th>
 
-{% for row in data %}
+                <th>
+                    Complaints
+                </th>
 
-<tr>
+            </tr>
 
-<td>{{ row[0] }}</td>
-<td>{{ row[1] }}</td>
+            {% for row in data %}
 
-</tr>
+            <tr>
 
-{% endfor %}
+                <td>
+                    {{ row[0] }}
+                </td>
 
-</table>
+                <td>
+                    {{ row[1] }}
+                </td>
 
-</div>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
 
 </body>
+
 </html>

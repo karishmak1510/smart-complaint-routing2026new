@@ -1,95 +1,149 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
 
-<title>Complaint History</title>
+    <meta charset="UTF-8">
 
-<style>
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
 
-body{
-    font-family:Arial;
-    background:#f4f7fb;
-    padding:40px;
-}
+    <title>
+        Complaint History
+    </title>
 
-.container{
-    max-width:1000px;
-    margin:auto;
-    background:white;
-    padding:30px;
-    border-radius:15px;
-    box-shadow:0 10px 25px rgba(0,0,0,0.1);
-}
+    <style>
 
-h1{
-    text-align:center;
-    margin-bottom:30px;
-}
+        body{
 
-table{
-    width:100%;
-    border-collapse:collapse;
-}
+            font-family:Arial;
 
-th,td{
-    padding:15px;
-    border-bottom:1px solid #ddd;
-    text-align:left;
-}
+            background:#0f172a;
 
-th{
-    background:#2563eb;
-    color:white;
-}
+            color:white;
 
-tr:hover{
-    background:#f1f5f9;
-}
+            padding:40px;
+        }
 
-a{
-    text-decoration:none;
-    color:#2563eb;
-    font-weight:bold;
-}
+        h1{
 
-</style>
+            text-align:center;
+
+            margin-bottom:30px;
+        }
+
+        .card{
+
+            background:#1e293b;
+
+            padding:25px;
+
+            border-radius:15px;
+
+            margin-bottom:20px;
+
+            box-shadow:
+            0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .title{
+
+            color:#38bdf8;
+
+            font-size:20px;
+
+            margin-bottom:10px;
+        }
+
+        .status{
+
+            color:#22c55e;
+
+            font-weight:bold;
+        }
+
+        .date{
+
+            color:#cbd5e1;
+
+            margin-top:10px;
+        }
+
+        a{
+
+            color:white;
+
+            text-decoration:none;
+
+            padding:12px 20px;
+
+            background:#2563eb;
+
+            border-radius:10px;
+        }
+
+    </style>
 
 </head>
 
 <body>
 
-<div class="container">
+    <h1>
+        📜 Complaint History
+    </h1>
 
-<a href="/main">
-⬅ Back
-</a>
+    <br>
 
-<h1>Your Complaint History</h1>
+    <a href="/main">
+        ⬅ Back
+    </a>
 
-<table>
+    <br><br>
 
-<tr>
-    <th>Complaint</th>
-    <th>Department</th>
-    <th>Status</th>
-    <th>Date</th>
-</tr>
+    {% for item in complaints %}
 
-{% for c in complaints %}
+    <div class="card">
 
-<tr>
-    <td>{{ c[0] }}</td>
-    <td>{{ c[1] }}</td>
-    <td>{{ c[2] }}</td>
-    <td>{{ c[3] }}</td>
-</tr>
+        <div class="title">
 
-{% endfor %}
+            {{ item[1] }}
 
-</table>
+        </div>
 
-</div>
+        <p>
+
+            <b>Complaint:</b>
+
+            {{ item[0] }}
+
+        </p>
+
+        <p>
+
+            <b>Status:</b>
+
+            <span class="status">
+
+                {{ item[2] }}
+
+            </span>
+
+        </p>
+
+        <p>
+
+            <b>Date:</b>
+
+            {{ item[3] }}
+
+        </p>
+
+    </div>
+
+    {% endfor %}
 
 </body>
+
 </html>

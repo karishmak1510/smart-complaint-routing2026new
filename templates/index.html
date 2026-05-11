@@ -232,7 +232,6 @@ label{
     color:#374151;
 }
 
-input,
 textarea{
 
     width:100%;
@@ -248,9 +247,12 @@ textarea{
     transition:0.3s;
 
     background:#f9fafb;
+
+    min-height:180px;
+
+    resize:none;
 }
 
-input:focus,
 textarea:focus{
 
     outline:none;
@@ -262,13 +264,6 @@ textarea:focus{
     box-shadow:
     0 0 0 4px
     rgba(37,99,235,0.15);
-}
-
-textarea{
-
-    min-height:150px;
-
-    resize:none;
 }
 
 /* SUBMIT BUTTON */
@@ -454,21 +449,6 @@ textarea{
     </h2>
 
     <form method="POST" action="/main">
-
-        <div class="input-group">
-
-            <label>
-                📍 Area
-            </label>
-
-            <input
-                type="text"
-                name="area"
-                placeholder="Enter your area"
-                required
-            >
-
-        </div>
 
         <div class="input-group">
 
